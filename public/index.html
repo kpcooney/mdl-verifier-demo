@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>mDL Verifier Demo</title>
+  <link rel="stylesheet" href="/styles.css">
+  <!-- QR Code library -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>mDL Verifier Demo</h1>
+      <p class="subtitle">OpenID4VP Mobile Driver's License Verification</p>
+    </header>
+
+    <main>
+      <!-- Step 1: Request Initiation -->
+      <section id="request-section" class="card">
+        <h2>Request Verification</h2>
+        <p>Click below to generate a verification request. This will create a QR code that your Apple Wallet can scan.</p>
+        
+        <div class="requested-attributes">
+          <h3>Attributes to Request:</h3>
+          <ul>
+            <li>✓ Given Name</li>
+            <li>✓ Family Name</li>
+            <li>✓ Birth Date</li>
+            <li>✓ Age Over 21</li>
+            <li>○ Portrait (optional)</li>
+          </ul>
+        </div>
+
+        <button id="create-request-btn" class="primary-btn">
+          Generate Verification Request
+        </button>
+      </section>
+
+      <!-- Step 2: QR Code Display -->
+      <section id="qr-section" class="card hidden">
+        <h2>Scan with Your Wallet</h2>
+        <p>Open Apple Wallet and scan this QR code to present your mDL.</p>
+        
+        <div id="qr-container">
+          <canvas id="qr-code"></canvas>
+        </div>
+
+        <div class="session-info">
+          <p><strong>Session ID:</strong> <code id="session-id"></code></p>
+          <p><strong>Status:</strong> <span id="status-indicator" class="status-pending">Waiting for response...</span></p>
+          <p><strong>Expires:</strong> <span id="expires-at"></span></p>
+        </div>
+
+        <div class="alternative-links">
+          <p>Or use these links:</p>
+          <a id="openid4vp-link" href="#" class="link-btn">openid4vp:// link</a>
+          <a id="https-link" href="#" class="link-btn">HTTPS link</a>
+        </div>
+
+        <button id="cancel-btn" class="secondary-btn">Cancel & Start Over</button>
+      </section>
+
+      <!-- Step 3: Results Display -->
+      <section id="results-section" class="card hidden">
+        <h2>Verification Result</h2>
+        
+        <div id="verification-status" class="result-status">
+          <!-- Dynamic status indicator -->
+        </div>
+
+        <div id="disclosed-claims" class="claims-display">
+          <!-- Disclosed attributes will appear here -->
+        </div>
+
+        <div id="technical-details" class="technical-info">
+          <h3>Technical Details</h3>
+          <pre id="raw-response"></pre>
+        </div>
+
+        <button id="new-request-btn" class="primary-btn">Start New Verification</button>
+      </section>
+
+      <!-- Error Display -->
+      <section id="error-section" class="card error hidden">
+        <h2>Error</h2>
+        <p id="error-message"></p>
+        <button id="retry-btn" class="secondary-btn">Try Again</button>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        <strong>Demo Notice:</strong> This is a demonstration application. 
+        Signature validation is not performed without IACA certificates.
+      </p>
+      <p>
+        Built for learning OpenID4VP and ISO 18013-7 flows.
+      </p>
+    </footer>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

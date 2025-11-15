@@ -1,0 +1,310 @@
+/* Base styles */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background-color: #f5f5f5;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Header */
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+header h1 {
+  color: #2c3e50;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  color: #7f8c8d;
+  font-size: 1.1em;
+}
+
+/* Cards */
+.card {
+  background: white;
+  border-radius: 8px;
+  padding: 25px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+.card h2 {
+  margin-top: 0;
+  color: #2c3e50;
+}
+
+.card.error {
+  border-left: 4px solid #e74c3c;
+}
+
+/* Buttons */
+.primary-btn, .secondary-btn, .link-btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  text-align: center;
+}
+
+.primary-btn {
+  background-color: #3498db;
+  color: white;
+}
+
+.primary-btn:hover {
+  background-color: #2980b9;
+}
+
+.primary-btn:disabled {
+  background-color: #bdc3c7;
+  cursor: not-allowed;
+}
+
+.primary-btn.loading {
+  opacity: 0.7;
+}
+
+.secondary-btn {
+  background-color: #ecf0f1;
+  color: #2c3e50;
+}
+
+.secondary-btn:hover {
+  background-color: #bdc3c7;
+}
+
+.link-btn {
+  background-color: #f8f9fa;
+  color: #3498db;
+  border: 1px solid #3498db;
+  margin: 5px;
+  font-size: 0.9em;
+  padding: 8px 16px;
+}
+
+.link-btn:hover {
+  background-color: #3498db;
+  color: white;
+}
+
+/* Requested attributes list */
+.requested-attributes {
+  background-color: #f8f9fa;
+  padding: 15px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+
+.requested-attributes h3 {
+  margin-top: 0;
+  font-size: 1em;
+  color: #2c3e50;
+}
+
+.requested-attributes ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.requested-attributes li {
+  padding: 5px 0;
+  color: #27ae60;
+}
+
+/* QR Code section */
+#qr-container {
+  text-align: center;
+  padding: 20px;
+  background-color: white;
+  border: 2px solid #ecf0f1;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+#qr-code {
+  max-width: 100%;
+}
+
+.session-info {
+  background-color: #f8f9fa;
+  padding: 15px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+
+.session-info p {
+  margin: 5px 0;
+}
+
+.session-info code {
+  background-color: #e9ecef;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9em;
+}
+
+/* Status indicators */
+.status-pending {
+  color: #f39c12;
+  font-weight: 600;
+}
+
+.status-completed {
+  color: #27ae60;
+  font-weight: 600;
+}
+
+.status-failed {
+  color: #e74c3c;
+  font-weight: 600;
+}
+
+/* Alternative links */
+.alternative-links {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.alternative-links p {
+  color: #7f8c8d;
+  margin-bottom: 10px;
+}
+
+/* Results section */
+.result-status {
+  margin-bottom: 20px;
+}
+
+.status-success {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #27ae60;
+  font-size: 1.2em;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.status-icon {
+  font-size: 1.5em;
+}
+
+.validation-note {
+  background-color: #fef9e7;
+  border-left: 4px solid #f1c40f;
+  padding: 10px 15px;
+  font-size: 0.9em;
+  color: #7d6608;
+}
+
+/* Claims display */
+.claims-display {
+  margin-bottom: 20px;
+}
+
+.claims-display h3 {
+  color: #2c3e50;
+  margin-bottom: 15px;
+}
+
+.claims-display dl {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 10px;
+  background-color: #f8f9fa;
+  padding: 15px;
+  border-radius: 6px;
+}
+
+.claims-display dt {
+  font-weight: 600;
+  color: #34495e;
+}
+
+.claims-display dd {
+  margin: 0;
+  color: #2c3e50;
+}
+
+/* Technical details */
+.technical-info {
+  margin-top: 20px;
+  border-top: 1px solid #ecf0f1;
+  padding-top: 20px;
+}
+
+.technical-info h3 {
+  color: #7f8c8d;
+  font-size: 0.9em;
+  margin-bottom: 10px;
+}
+
+.technical-info pre {
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  padding: 15px;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: 0.85em;
+  line-height: 1.4;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #7f8c8d;
+  font-size: 0.9em;
+}
+
+footer p {
+  margin: 5px 0;
+}
+
+/* Utility classes */
+.hidden {
+  display: none !important;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .container {
+    padding: 10px;
+  }
+  
+  .card {
+    padding: 15px;
+  }
+  
+  .claims-display dl {
+    grid-template-columns: 1fr;
+  }
+  
+  .claims-display dt {
+    margin-top: 10px;
+  }
+}

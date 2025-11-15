@@ -1,0 +1,20 @@
+{
+  "name": "mdl-verifier-demo",
+  "version": "1.0.0",
+  "description": "mDL verification demo using OpenID4VP",
+  "scripts": {
+    "dev": "vercel dev",
+    "build": "echo 'No build step required'",
+    "start": "vercel dev"
+  },
+  "dependencies": {
+    "cbor-web": "^9.0.2",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "vercel": "^32.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
