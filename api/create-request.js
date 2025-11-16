@@ -88,7 +88,7 @@ module.exports = async function handler(req, res) {
   };
 
   // Store session for later correlation
-  createSession(sessionId, {
+  await createSession(sessionId, {
     nonce,
     state,
     presentationDefinition,

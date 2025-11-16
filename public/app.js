@@ -193,22 +193,40 @@ function displayResults(statusData) {
   `;
 
   // Parse and display claims if available
-  if (statusData.response && statusData.response.vpToken) {
-    const claims = statusData.response.vpToken.claims || {};
-    
-    if (Object.keys(claims).length > 0) {
+  if (statusData.response && statusData.response.claims) {
+    const claims = statusData.response.claims;
+
+    if (Array.isArray(claims) && claims.length > 0) {
       let claimsHtml = '<h3>Disclosed Attributes</h3><dl>';
-      for (const [key, value] of Object.entries(claims)) {
-        claimsHtml += `<dt>${formatClaimName(key)}</dt><dd>${value}</dd>`;
+
+      for (const claim of claims) {
+        // Handle portrait images specially
+        if (claim.name === 'portrait' && claim.value.startsWith('data:image')) {
+          claimsHtml += `<dt>${claim.label}</dt><dd><img src="${claim.value}" alt="Portrait" style="max-width: 200px; border-radius: 8px;"></dd>`;
+        } else {
+          claimsHtml += `<dt>${claim.label}</dt><dd>${claim.value}</dd>`;
+        }
       }
+
       claimsHtml += '</dl>';
       claimsDiv.innerHTML = claimsHtml;
+
+      // Add document type
+      if (statusData.response.docType) {
+        claimsHtml = `<p class="doc-type"><strong>Document Type:</strong> ${statusData.response.docType}</p>` + claimsHtml;
+        claimsDiv.innerHTML = claimsHtml;
+      }
     } else {
       claimsDiv.innerHTML = `
         <h3>Disclosed Attributes</h3>
-        <p>Claims parsing not implemented in this demo. See raw response below.</p>
+        <p>No claims were disclosed. See raw response below.</p>
       `;
     }
+  } else {
+    claimsDiv.innerHTML = `
+      <h3>Disclosed Attributes</h3>
+      <p>Claims parsing not implemented in this demo. See raw response below.</p>
+    `;
   }
 
   // Raw response for inspection

@@ -15,10 +15,10 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ error: 'Missing sessionId parameter' });
   }
 
-  const session = getSession(sessionId);
+  const session = await getSession(sessionId);
 
   if (!session) {
-    return res.status(404).json({ 
+    return res.status(404).json({
       error: 'Session not found',
       message: 'Session may have expired or never existed'
     });
